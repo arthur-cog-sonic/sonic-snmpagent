@@ -38,4 +38,8 @@ root 42 1 12 06:37 ? 01:23:46 python3.6 -m sonic_ax_impl
 ```
 root@lnos-x1-a-csw04:/# kill -SIGUSR1 42
 ```
-Sending SIGUSR1 signal to process again will reset the log level. 
+Sending SIGUSR1 signal to process again will reset the log level.
+
+## Architecture
+
+The SNMP subagent connects to the master SNMP agent (snmpd) via the AgentX protocol and provides access to SONiC-specific MIB data by querying the Redis databases (ConfigDB, STATE_DB, COUNTERS_DB). This architecture allows for modular MIB implementations while maintaining compatibility with standard SNMP management tools.   
